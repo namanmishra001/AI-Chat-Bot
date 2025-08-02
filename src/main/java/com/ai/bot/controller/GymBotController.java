@@ -65,12 +65,25 @@ public class GymBotController {
         }
         List<Document> relevantDocs = vectorStore.similaritySearch(question);
         String documents = relevantDocs.stream()
-                .limit(1)
+                .limit(2)
                 .map(Document::getContent)
                 .collect(Collectors.joining("\n"));
+        relevantDocs.forEach(doc -> System.out.println("Matched chunk: " + doc.getContent()));
 
-        String generatedPrompt = LLM_INSTRUCTION + LLM_PROMPT.formatted(documents, question) + QUERY + question;
+        //String generatedPrompt = LLM_INSTRUCTION + LLM_PROMPT.formatted(documents, question) + QUERY + question;
 
+        String generatedPrompt = """
+                Answer the question using only the context provided.
+                Respond in one short sentence only. No repetition or explanations.
+                
+                Context:
+                %s
+                
+                Question:
+                %s
+                
+                Answer:
+                """.formatted(documents, question);
         // Get AI response
         String rawResponse = this.chatClient
                 .prompt()

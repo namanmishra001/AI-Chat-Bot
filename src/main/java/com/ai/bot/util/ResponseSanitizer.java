@@ -12,7 +12,8 @@ public class ResponseSanitizer {
                     .replaceAll("(?s)<think>.*?</think>", "") // strip <think>
                     .replaceAll("[*#]", "")                  // remove markdown bullets
                     .replaceAll("\\[.*?\\]", "")             // strip square brackets
-                    .replaceAll("\\s{2,}", " ")              // collapse extra spaces
+                    .replaceAll("\\s{2,}", " ")
+                    .replaceAll("(?i)^.*?Answer[:\\-\\s]*", "")// collapse extra spaces
                     .trim();
             System.out.println("Sanitization of response is done");
             return cleaned;

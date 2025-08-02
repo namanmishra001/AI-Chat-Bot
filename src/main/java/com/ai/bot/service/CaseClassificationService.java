@@ -34,7 +34,8 @@ public class CaseClassificationService {
         List<String> technicalSentences = Arrays.asList(
                 "The server is down and needs to be rebooted.",
                 "Invitation failure with blank error msg",
-                "The application crashed due to a null pointer exception."
+                "The application crashed due to a null pointer exception.",
+                "Unable to login"
         );
         List<String> nonTechnicalSentences = Arrays.asList(
                 "How do I update address?",
