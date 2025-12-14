@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inquiry — Tiffin Tales</title>
+  <meta name="description" content="Send a tiffin inquiry to Tiffin Tales. Call +1 778-723-7436 for quick questions." />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="icon" href="/assets/images/logo.jpg" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Tiffin Tales home">
+        <img src="/assets/images/logo.jpg" alt="Tiffin Tales logo" />
+        <div class="title">
+          <strong>Tiffin Tales</strong>
+          <span>Homemade tiffin delivery</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a data-nav href="/">Home</a>
+        <a data-nav href="/menu/">Menu</a>
+        <a data-nav href="/inquiry/">Inquiry</a>
+        <a class="cta" href="tel:+17787237436">Call: +1 778-723-7436</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h2>Inquiry form</h2>
+      <p>Share a few details and a response will be sent soon. For urgent questions, call <a href="tel:+17787237436">+1 778-723-7436</a>.</p>
+
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card card-pad">
+          <form class="form" name="tiffin-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
+            <input type="hidden" name="form-name" value="tiffin-inquiry" />
+            <p style="display:none">
+              <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+            </p>
+
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" autocomplete="tel" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email (optional)</label>
+              <input id="email" type="email" name="email" autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="address">Delivery address / area</label>
+              <input id="address" name="address" autocomplete="street-address" required />
+            </div>
+
+            <div class="field">
+              <label for="plan">Preferred plan</label>
+              <select id="plan" name="plan" required>
+                <option value="" selected disabled>Select one</option>
+                <option>Basic</option>
+                <option>Deluxe</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="start">Preferred start date</label>
+              <input id="start" name="startDate" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="preferences">Dietary preferences (optional)</label>
+              <input id="preferences" name="dietaryPreferences" placeholder="Example: less spicy, no onion/garlic, etc." />
+            </div>
+
+            <div class="field">
+              <label for="message">Message (optional)</label>
+              <textarea id="message" name="message" placeholder="Any notes (delivery time, add-ons, custom meals, etc.)"></textarea>
+            </div>
+
+            <div class="actions">
+              <button class="cta" type="submit">Submit inquiry</button>
+              <a class="secondary" href="/menu/">View menu</a>
+            </div>
+
+            <p class="small">This form is protected with a basic spam honeypot.</p>
+          </form>
+        </div>
+
+        <div class="card card-pad">
+          <h2 style="margin-top:0">Contact</h2>
+          <p>
+            Phone: <a href="tel:+17787237436">+1 778-723-7436</a>
+          </p>
+          <p class="small">Call any time during business hours for quick questions.</p>
+
+          <div class="notice" style="margin-top:14px">
+            Include delivery address + preferred plan (Basic/Deluxe) to get the fastest response.
+          </div>
+
+          <div style="margin-top:14px">
+            <a class="card media-card" href="/assets/images/logo.jpg" target="_blank" rel="noreferrer">
+              <div class="media"><img src="/assets/images/logo.jpg" alt="Tiffin Tales logo" /></div>
+              <div class="meta"><strong>Tiffin Tales</strong><span>Homemade tiffin delivery</span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Tiffin Tales · Inquiries: <a href="tel:+17787237436">+1 778-723-7436</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var plan = params.get('plan');
+      if (!plan) return;
+      var select = document.getElementById('plan');
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.toLowerCase() === plan.toLowerCase()) {
+          select.value = select.options[i].value;
+          break;
+        }
+      }
+    })();
+  </script>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
